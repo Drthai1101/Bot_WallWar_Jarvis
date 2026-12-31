@@ -1,4 +1,4 @@
-// Không cần sửa file này: luật nước đi - valid_actions (mọi hành động hợp lệ của 1 thợ)
+// Luật nước đi - valid_actions (mọi hành động hợp lệ của 1 thợ)
 // và random_action (chọn ngẫu nhiên 1 hành động hợp lệ). Dùng được trong strategy.cpp.
 #pragma once
 
@@ -30,8 +30,8 @@ inline std::vector<Action> valid_actions(const Board& b, int x, int y) {
         // Di chuyển: không vào ao, tường đối thủ, ô có thợ
         if (st[ny][nx] != POND && wall(nx, ny) != 2 && masons[ny][nx] == 0) acts.push_back({MOVE, d});
         if (d % 2 == 0) {  // chỉ 4 hướng kề cạnh (2, 4, 6, 8) mới xây/phá được
-            // Xây: không lên lâu đài, ô đã có tường, ô có thợ
-            if (st[ny][nx] != CASTLE && wall(nx, ny) == 0 && masons[ny][nx] == 0) acts.push_back({BUILD, d});
+            // Xây: không lên lâu đài, ô đã có tường hoặc ô có thợ đối thủ
+            if (st[ny][nx] != CASTLE && wall(nx, ny) == 0 && masons[ny][nx] >= 0) acts.push_back({BUILD, d});
             // Phá: ô phải đang có tường
             if (wall(nx, ny) != 0) acts.push_back({DESTROY, d});
         }
